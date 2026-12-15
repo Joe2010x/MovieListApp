@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- macOS launchd: run the agent every 30 minutes.
+     Copy to ~/Library/LaunchAgents/ and adjust paths, then:
+       launchctl load ~/Library/LaunchAgents/com.movielib.agent.plist -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.movielib.agent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/path/to/MovieApp/tools/run_agent.py</string>
+    <string>watch</string>
+    <string>--once</string>
+    <string>--apply</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>1800</integer>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>/tmp/movielib-agent.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/movielib-agent.err</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MOVIE_NAS_ROOT</key>
+    <string>/mnt/movie</string>
+    <key>MOVIE_LIBRARY_ROOT</key>
+    <string>/mnt/movie</string>
+    <key>MOVIE_INCOMING_DIR</key>
+    <string>/mnt/movie/incoming</string>
+  </dict>
+</dict>
+</plist>

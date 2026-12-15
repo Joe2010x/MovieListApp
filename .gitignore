@@ -1,0 +1,22 @@
+# local build output / personal data (never commit)
+data/
+site/
+dist/
+incoming/
+assets/
+data.js
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+
+# secrets
+.env
+.env.*
+!.env.example
+config.env
+
+# python / os noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

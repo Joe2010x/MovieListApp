@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>影视库</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" data-i18n="logo">影</span>
+    <span class="name" data-i18n="brand">影视库</span>
+    <span class="sub" id="brandsub" data-i18n="brandsub">本地影库</span>
+  </div>
+  <div class="searchwrap">
+    <input id="q" type="search" placeholder="搜索片名、原名、演员、导演…" data-i18n-ph="search_ph" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="stats" id="stats"></div>
+  <button type="button" class="langbtn" id="langBtn" title="切换语言 / Switch language">EN</button>
+</header>
+
+<section class="bar" id="barMain">
+  <div class="chips" id="genreChips"></div>
+  <div class="controls">
+    <div class="seg" id="langSeg">
+      <button type="button" data-lang="" class="on" data-i18n="lang_all">全部语言</button>
+      <button type="button" data-lang="zh" data-i18n="lang_zh">中文</button>
+      <button type="button" data-lang="en" data-i18n="lang_en">英文</button>
+      <button type="button" data-lang="ja" data-i18n="lang_ja">日文</button>
+      <button type="button" data-lang="ko" data-i18n="lang_ko">韩文</button>
+      <button type="button" data-lang="other" data-i18n="lang_other">其他</button>
+    </div>
+    <select id="decade" title="年代" data-i18n-title="decade_title"></select>
+    <select id="ratingSel" title="评分" data-i18n-title="rating_title">
+      <option value="" data-i18n="rate_all">全部评分</option>
+      <option value="8" data-i18n="rate_8">8 分以上</option>
+      <option value="7" data-i18n="rate_7">7 分以上</option>
+      <option value="6" data-i18n="rate_6">6 分以上</option>
+      <option value="low" data-i18n="rate_low">6 分以下</option>
+    </select>
+    <a class="chip" href="#" id="onlyRaw" style="text-decoration:none" data-i18n="only_raw">未识别</a>
+    <span class="spacer"></span>
+    <select id="sortSel" title="排序" data-i18n-title="sort_title">
+      <option value="rating" data-i18n="sort_rating">评分 高→低</option>
+      <option value="year" data-i18n="sort_year">年份 新→旧</option>
+      <option value="year_asc" data-i18n="sort_year_asc">年份 旧→新</option>
+      <option value="title" data-i18n="sort_title_o">片名 A→Z</option>
+      <option value="runtime" data-i18n="sort_runtime">时长 长→短</option>
+      <option value="size" data-i18n="sort_size">文件 大→小</option>
+      <option value="random" data-i18n="sort_random">随机</option>
+    </select>
+    <button type="button" class="btn-ghost" id="resetBtn" data-i18n="reset">重置</button>
+  </div>
+</section>
+
+<main>
+  <div class="resultinfo" id="resultInfo"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden data-i18n="empty">没有匹配的影片，换个筛选条件试试。</div>
+  <div class="morewrap"><button type="button" id="more" hidden data-i18n="more">加载更多</button></div>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button type="button" class="close" data-close aria-label="关闭" data-i18n-aria="close">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<footer id="footer" data-i18n="footer">
+  © 2026 影视库 · 本地浏览
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
